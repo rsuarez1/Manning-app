@@ -69,11 +69,13 @@ k = str(st.session_state.rc)  # key suffix — changes on reset to clear all wid
 with left:
     st.subheader("⚙️ Input Parameters")
 
-    channel = st.selectbox(
-        "Channel shape",
-        ["Rectangular", "Trapezoidal", "Triangular", "Circular"],
-        key=f"ch_{k}"
+    channel = st.radio(
+    "Channel shape",
+    ["Rectangular", "Trapezoidal", "Triangular", "Circular"],
+    horizontal=True,
+    key=f"ch_{k}"
     )
+
 
     st.markdown("**Channel Geometry**")
     if channel == "Rectangular":
@@ -96,8 +98,8 @@ with left:
         params = {'D': D}
 
     st.markdown("**Flow Conditions**")
-    S   = st.number_input("Bed slope  S (m/m)",  min_value=1e-6, value=0.001,  format="%.6f", key=f"S_{k}")
-    n_v = st.number_input("Manning's  n",         min_value=0.001, value=0.013, step=0.001, format="%.4f", key=f"n_{k}")
+    S   = st.number_input("Bed slope  S (m/m)",  min_value=1e-6, value=0.001,  format="%.3f", key=f"S_{k}")
+    n_v = st.number_input("Manning's Coefficient  n",         min_value=0.001, value=0.013, step=0.001, format="%.4f", key=f"n_{k}")
     Q   = st.number_input("Discharge  Q (m³/s)", min_value=0.001, value=5.0,   step=0.1,   key=f"Q_{k}")
 
     st.markdown("---")
@@ -178,12 +180,12 @@ with right:
         if fr < 0.99:
             st.info("🔵 **Subcritical flow** (Fr < 1) — mild slope")
         elif fr > 1.01:
-            st.warning("🟠 **Supercritical flow** (Fr > 1) — steep slope")
+            st.warning("🔵 **Supercritical flow** (Fr > 1) — steep slope")
         else:
-            st.success("🟢 **Critical flow** (Fr ≈ 1)")
+            st.success("🟠 **Critical flow** (Fr ≈ 1)")
 
         # Critical depth table
-        st.markdown("#### 🟡 Critical Depth Conditions")
+        st.markdown("#### 🟠 Critical Depth Conditions")
         st.table({
             "Parameter": [
                 "Critical depth  yc (m)",
